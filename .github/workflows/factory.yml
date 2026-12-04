@@ -10,6 +10,9 @@ permissions:
 jobs:
   exam-integrity:
     if: github.event_name == 'pull_request'
+    permissions:
+      contents: read
+      pull-requests: read
     uses: Shashkist/factory/.github/workflows/exam-integrity.yml@4f0a202ca66dd19a84acfc90d6a398add260cb7f # v0.4.0
     with:
       exam-paths: "**/tests/acceptance/**"
