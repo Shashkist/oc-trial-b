@@ -1,0 +1,9 @@
+methodology: "0.1"
+
+labels:
+  ready: "status:ready"
+  in-progress: "status:in-progress"
+  done: "status:done"
+  p0: "priority:p0"
+  p1: "priority:p1"
+  feature: "type:feature"
