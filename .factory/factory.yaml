@@ -1,5 +1,8 @@
 methodology: "0.1"
 
+ship:
+  ci: Factory
+
 labels:
   ready: "status:ready"
   in-progress: "status:in-progress"
