@@ -1,7 +1,7 @@
 name: Factory incident
 on:
   workflow_run:
-    workflows: ["Factory"]
+    workflows: ["CI"]
     types: [completed]
 
 jobs:
