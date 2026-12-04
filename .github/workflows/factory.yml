@@ -1,0 +1,23 @@
+name: Factory
+on:
+  pull_request:
+  push:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  exam-integrity:
+    if: github.event_name == 'pull_request'
+    permissions:
+      contents: read
+      pull-requests: read
+    uses: Shashkist/factory/.github/workflows/exam-integrity.yml@4f0a202ca66dd19a84acfc90d6a398add260cb7f # v0.4.0
+    with:
+      exam-paths: "**/tests/acceptance/**"
+      ci-paths: ".github/workflows/**"
+  acceptance:
+    uses: Shashkist/factory/.github/workflows/junit-gate.yml@4f0a202ca66dd19a84acfc90d6a398add260cb7f # v0.4.0
+    with:
+      test-command: "uv run --with pytest pytest tests/acceptance -q --junitxml=acceptance.xml"
